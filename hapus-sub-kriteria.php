@@ -8,13 +8,13 @@ $result = '';
 $id_sub_kriteria = (isset($_GET['id'])) ? trim($_GET['id']) : '';
 
 if(!$id_sub_kriteria) {
-	$ada_error = 'Maaf, data tidak dapat diproses.';
+	$ada_error = 'Mohon Maaf, data tidak dapat diproses.';
 } else {
 	$query = mysqli_query($koneksi,"SELECT * FROM sub_kriteria WHERE id_sub_kriteria = '$id_sub_kriteria'");
 	$cek = mysqli_num_rows($query);
 	
 	if($cek <= 0) {
-		$ada_error = 'Maaf, data tidak dapat diproses.';
+		$ada_error = 'Mohon Maaf, data tidak dapat diproses.';
 	} else {
 		mysqli_query($koneksi,"DELETE FROM sub_kriteria WHERE id_sub_kriteria = '$id_sub_kriteria';");
 		mysqli_query($koneksi,"DELETE FROM penilaian WHERE id_sub_kriteria = '$id_sub_kriteria';");

@@ -56,7 +56,7 @@ File `includes/konek-db.php` sudah dikonfigurasi:
 
 | Tabel | Deskripsi | Records |
 |-------|-----------|---------|
-| `user` | User accounts (admin/ketua_rt) | 1 |
+| `user` | User accounts (admin) | 1 |
 | `data_warga` | Data warga untuk klasifikasi | 0 |
 | `data_latih` | Training data untuk model C4.5 | 50 |
 | `decision_tree_model` | Struktur pohon keputusan | Auto |
@@ -68,7 +68,7 @@ File `includes/konek-db.php` sudah dikonfigurasi:
 1. **Penghasilan:** Rendah | Sedang | Tinggi
 2. **Jumlah Tanggungan:** Sedikit | Sedang | Banyak
 3. **Status Pekerjaan:** Tetap | Tidak Tetap | Tidak Bekerja
-4. **Kondisi Rumah:** Layak | Kurang Layak | Tidak Layak
+
 
 **Keputusan:** Layak | Tidak Layak
 
@@ -97,8 +97,7 @@ $tree = $c45->train();
 $result = $c45->classify([
     'penghasilan' => 'Rendah',
     'jumlah_tanggungan' => 'Banyak',
-    'status_pekerjaan' => 'Tidak Bekerja',
-    'kondisi_rumah' => 'Tidak Layak'
+    'status_pekerjaan' => 'Tidak Bekerja'
 ]);
 // Returns: ['class' => 'Layak', 'path' => [...], 'confidence' => 85.5, 'rule' => '...']
 
@@ -114,8 +113,8 @@ $rules = $c45->generateRules();
 
 ### Pattern Distribution
 
-1. **Clear Layak** (20): Penghasilan Rendah + Tanggungan Banyak + Rumah Buruk
-2. **Clear Tidak Layak** (20): Penghasilan Tinggi + Rumah Layak
+1. **Clear Layak** (20): Penghasilan Rendah + Tanggungan Banyak 
+2. **Clear Tidak Layak** (20): Penghasilan Tinggi + Tanggungan Sedikit
 3. **Edge Cases** (10): Borderline scenarios untuk robustness
 
 ## 🔐 Security Features (Phase 1)
@@ -178,8 +177,7 @@ echo "Tree built successfully!<br>";
 $test_case = [
     'penghasilan' => 'Rendah',
     'jumlah_tanggungan' => 'Banyak',
-    'status_pekerjaan' => 'Tidak Bekerja',
-    'kondisi_rumah' => 'Tidak Layak'
+    'status_pekerjaan' => 'Tidak Bekerja'
 ];
 
 $result = $c45->classify($test_case);
@@ -240,13 +238,13 @@ require_once 'includes/class-c45.php';
 
 ## 👥 Contributors
 
-- **Developer:** MISBAKHUL FUAD
+- **Developer:** Muhammad Ilham Jaya Putra
 - **Date:** January 2026
 - **Version:** 1.0 (Sprint 1 Complete)
 
 ## 📄 License
 
-Internal use - SMP Plus / Sistem Bantuan Sosial RT
+Internal use - Sistem Bantuan Sosial
 
 ---
 

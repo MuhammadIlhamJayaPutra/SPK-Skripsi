@@ -80,12 +80,12 @@ if (isset($_GET['update_data'])) {
     ];
     
     $stmt = $conn->prepare("INSERT INTO data_latih 
-        (nama_warga, penghasilan, jumlah_tanggungan, status_pekerjaan, kondisi_rumah, kepemilikan_aset, keputusan) 
-        VALUES (?, ?, ?, ?, ?, ?, ?)");
+        (nama_warga, penghasilan, jumlah_tanggungan, status_pekerjaan, keputusan) 
+        VALUES (?, ?, ?, ?, ?)");
     
     $inserted = 0;
     foreach ($training_data as $d) {
-        $stmt->bind_param("sssssss", $d[0], $d[1], $d[2], $d[3], $d[4], $d[5], $d[6]);
+        $stmt->bind_param("sssss", $d[0], $d[1], $d[2], $d[3], $d[4]);
         if ($stmt->execute()) {
             $inserted++;
         }
@@ -140,9 +140,8 @@ if (isset($_GET['rebuild_model'])) {
     echo "<li>penghasilan</li>";
     echo "<li>jumlah_tanggungan</li>";
     echo "<li>status_pekerjaan</li>";
-    echo "<li>kondisi_rumah</li>";
-    echo "<li><strong style='color:green;'>kepemilikan_aset ✅ NEW!</strong></li>";
-    echo "</ul>";
+
+
     
     echo "<p style='margin-top:20px;'><a href='proses-c45.php' style='padding:15px 30px;background:#4CAF50;color:white;text-decoration:none;border-radius:5px;font-size:16px;'>🚀 Lihat Perhitungan C4.5 Baru</a></p>";
     

@@ -38,9 +38,9 @@ if(isset($_POST['submit'])):
 			$update = mysqli_query($koneksi,"UPDATE user SET nama_lengkap = '$nama',  password = '$pass' WHERE user_id = '$id_user'");
 		}		
 		if($update) {
-			$errors[] = 'Data berhasil diupdate';
+			$errors[] = 'Data Berhasil Diupdate';
 		}else{
-			$errors[] = 'Data gagal diupdate';
+			$errors[] = 'Data Gagal Diupdate';
 		}
 	endif;
 
@@ -73,7 +73,7 @@ require_once('template/header.php');
 		if(!$id_user) {
 		?>
 		<div class="card-body">
-			<div class="alert alert-danger">Data tidak ada</div>
+			<div class="alert alert-danger">Data Tidak Ada</div>
 		</div>
 		<?php
 		}else{
@@ -82,7 +82,7 @@ require_once('template/header.php');
 		if($cek <= 0) {
 		?>
 		<div class="card-body">
-			<div class="alert alert-danger">Data tidak ada</div>
+			<div class="alert alert-danger">Data Tidak Ada</div>
 		</div>
 		<?php
 		}else{

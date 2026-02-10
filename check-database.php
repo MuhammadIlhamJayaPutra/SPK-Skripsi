@@ -35,16 +35,16 @@ if ($warga_count == 0) {
     if (isset($_GET['insert_sample'])) {
         // Insert sample warga data
         $sample_warga = [
-            ['Budi Santoso', 'Rendah', 'Banyak', 'Tidak Tetap', 'Tidak Layak Huni'],
-            ['Siti Aminah', 'Rendah', 'Banyak', 'Tidak Bekerja', 'Tidak Layak Huni'],
-            ['Ahmad Yani', 'Sedang', 'Sedikit', 'Tetap', 'Layak Huni'],
-            ['Dewi Lestari', 'Rendah', 'Sedang', 'Tidak Tetap', 'Semi Permanen'],
-            ['Rizki Pratama', 'Tinggi', 'Sedikit', 'Tetap', 'Layak Huni'],
-            ['Fatimah Zahra', 'Rendah', 'Banyak', 'Tidak Bekerja', 'Tidak Layak Huni'],
-            ['Joko Widodo', 'Sedang', 'Sedang', 'Tetap', 'Semi Permanen'],
-            ['Kartini Wulan', 'Rendah', 'Banyak', 'Tidak Tetap', 'Tidak Layak Huni'],
-            ['Bambang Tri', 'Tinggi', 'Sedikit', 'Tetap', 'Layak Huni'],
-            ['Nurul Aini', 'Rendah', 'Sedang', 'Tidak Bekerja', 'Semi Permanen'],
+            ['Budi Santoso', 'Rendah', 'Banyak', 'Tidak Tetap'],
+            ['Siti Aminah', 'Rendah', 'Banyak', 'Tidak Bekerja'],
+            ['Ahmad Yani', 'Sedang', 'Sedikit', 'Tetap'],
+            ['Dewi Lestari', 'Rendah', 'Sedang', 'Tidak Tetap'],
+            ['Rizki Pratama', 'Tinggi', 'Sedikit', 'Tetap'],
+            ['Fatimah Zahra', 'Rendah', 'Banyak', 'Tidak Bekerja'],
+            ['Joko Widodo', 'Sedang', 'Sedang', 'Tetap'],
+            ['Kartini Wulan', 'Rendah', 'Banyak', 'Tidak Tetap'],
+            ['Bambang Tri', 'Tinggi', 'Sedikit', 'Tetap'],
+            ['Nurul Aini', 'Rendah', 'Sedang', 'Tidak Bekerja'],
         ];
         
         // Load C4.5 class for classification
@@ -58,7 +58,6 @@ if ($warga_count == 0) {
                 'penghasilan' => $w[1],
                 'jumlah_tanggungan' => $w[2],
                 'status_pekerjaan' => $w[3],
-                'kondisi_rumah' => $w[4]
             ];
             
             $classification = $c45->classify($data);
@@ -67,7 +66,7 @@ if ($warga_count == 0) {
             $rule_applied = $classification['rule'] ?? '';
             
             $stmt = $conn->prepare("INSERT INTO data_warga 
-                (nama_warga, penghasilan, jumlah_tanggungan, status_pekerjaan, kondisi_rumah, keputusan, confidence, rule_applied, created_at) 
+                (nama_warga, penghasilan, jumlah_tanggungan, status_pekerjaan, keputusan, confidence, rule_applied, created_at) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())");
             
             if ($stmt) {

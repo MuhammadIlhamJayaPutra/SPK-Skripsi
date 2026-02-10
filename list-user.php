@@ -18,13 +18,13 @@ $status = isset($_GET['status']) ? $_GET['status'] : '';
 $msg = '';
 switch($status):
 	case 'sukses-baru':
-		$msg = 'Data berhasil disimpan';
+		$msg = 'Data Berhasil Disimpan';
 		break;
 	case 'sukses-hapus':
-		$msg = 'Data behasil dihapus';
+		$msg = 'Data Berhasil Dihapus';
 		break;
 	case 'sukses-edit':
-		$msg = 'Data behasil diupdate';
+		$msg = 'Data Berhasil Diupdate';
 		break;
 endswitch;
 

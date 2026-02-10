@@ -25,9 +25,9 @@ if (isset($_POST['tambah'])) :
 		$simpan = mysqli_query($koneksi, "INSERT INTO sub_kriteria (id_sub_kriteria, id_kriteria, sub_kriteria, nilai) VALUES ('', '$id_kriteria', '$nama', '$nilai')");
 
 		if ($simpan) {
-			$sts[] = 'Data berhasil disimpan';
+			$sts[] = 'Data Berhasil Disimpan';
 		} else {
-			$sts[] = 'Data gagal disimpan';
+			$sts[] = 'Data Gagal Disimpan';
 		}
 	endif;
 endif;
@@ -54,9 +54,9 @@ if (isset($_POST['edit'])) :
 		$update = mysqli_query($koneksi, "UPDATE sub_kriteria SET sub_kriteria = '$nama', nilai = '$nilai' WHERE id_kriteria = '$id_kriteria' AND id_sub_kriteria = '$id_sub_kriteria'");
 
 		if ($update) {
-			$errors[] = 'Data berhasil diupdate';
+			$errors[] = 'Data Berhasil Diupdate';
 		} else {
-			$errors[] = 'Data gagal diupdate';
+			$errors[] = 'Data Gagal Diupdate';
 		}
 	endif;
 endif;
@@ -79,13 +79,13 @@ $status = isset($_GET['status']) ? $_GET['status'] : '';
 $msg = '';
 switch ($status):
 	case 'sukses-baru':
-		$msg = 'Data berhasil disimpan';
+		$msg = 'Data Berhasil Disimpan';
 		break;
 	case 'sukses-hapus':
-		$msg = 'Data behasil dihapus';
+		$msg = 'Data Berhasil Dihapus';
 		break;
 	case 'sukses-edit':
-		$msg = 'Data behasil diupdate';
+		$msg = 'Data Berhasil Diupdate';
 		break;
 endswitch;
 

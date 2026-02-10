@@ -4,7 +4,7 @@
  */
 require_once('includes/init.php');
 
-cek_login(['admin', 'ketua_rt']);
+cek_login(['admin', '']);
 
 $page = "Hasil Keputusan";
 
@@ -91,7 +91,9 @@ require_once('template/header.php');
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
                                 Avg. Confidence</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800"><?php echo number_format($avg_confidence, 1); ?>%</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                <?php echo number_format($avg_confidence, 1); ?>%
+                            </div>
                         </div>
                         <div class="col-auto">
                             <i class="fas fa-percentage fa-2x text-gray-300"></i>
@@ -135,14 +137,18 @@ require_once('template/header.php');
                                 usort($layak_sorted, fn($a, $b) => $b['confidence'] <=> $a['confidence']);
                                 $top10 = array_slice($layak_sorted, 0, 10);
                                 foreach ($top10 as $w):
-                                ?>
+                                    ?>
                                     <tr>
                                         <td><?php echo htmlspecialchars($w['nama_warga']); ?></td>
-                                        <td><span class="badge badge-success"><?php echo number_format($w['confidence'], 1); ?>%</span></td>
+                                        <td><span
+                                                class="badge badge-success"><?php echo number_format($w['confidence'], 1); ?>%</span>
+                                        </td>
                                     </tr>
                                 <?php endforeach; ?>
                                 <?php if (empty($top10)): ?>
-                                    <tr><td colspan="2" class="text-center">Belum ada data</td></tr>
+                                    <tr>
+                                        <td colspan="2" class="text-center">Belum ada data</td>
+                                    </tr>
                                 <?php endif; ?>
                             </tbody>
                         </table>
@@ -167,7 +173,6 @@ require_once('template/header.php');
                             <th>Penghasilan</th>
                             <th>Tanggungan</th>
                             <th>Pekerjaan</th>
-                            <th>Rumah</th>
                             <th>Keputusan</th>
                             <th>Confidence</th>
                         </tr>
@@ -175,13 +180,16 @@ require_once('template/header.php');
                     <tbody>
                         <?php foreach ($warga_list as $i => $w): ?>
                             <tr>
-                                <td><?php echo $i+1; ?></td>
+                                <td><?php echo $i + 1; ?></td>
                                 <td><?php echo htmlspecialchars($w['nama_warga']); ?></td>
-                                <td><span class="badge badge-<?php echo $w['penghasilan']=='Rendah'?'danger':($w['penghasilan']=='Sedang'?'warning':'success'); ?>"><?php echo $w['penghasilan']; ?></span></td>
+                                <td><span
+                                        class="badge badge-<?php echo $w['penghasilan'] == 'Rendah' ? 'danger' : ($w['penghasilan'] == 'Sedang' ? 'warning' : 'success'); ?>"><?php echo $w['penghasilan']; ?></span>
+                                </td>
                                 <td><?php echo $w['jumlah_tanggungan']; ?></td>
                                 <td><?php echo $w['status_pekerjaan']; ?></td>
-                                <td><?php echo $w['kondisi_rumah']; ?></td>
-                                <td><span class="badge badge-<?php echo $w['keputusan']=='Layak'?'success':'secondary'; ?> badge-pill"><?php echo $w['keputusan']; ?></span></td>
+                                <td><span
+                                        class="badge badge-<?php echo $w['keputusan'] == 'Layak' ? 'success' : 'secondary'; ?> badge-pill"><?php echo $w['keputusan']; ?></span>
+                                </td>
                                 <td><?php echo number_format($w['confidence'], 1); ?>%</td>
                             </tr>
                         <?php endforeach; ?>
@@ -194,27 +202,27 @@ require_once('template/header.php');
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script>
-// Pie Chart
-const ctx = document.getElementById('keputusanChart').getContext('2d');
-const keputusanChart = new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Layak', 'Tidak Layak'],
-        datasets: [{
-            data: [<?php echo $total_layak; ?>, <?php echo $total_tidak_layak; ?>],
-            backgroundColor: ['#4CAF50', '#9E9E9E'],
-            borderWidth: 2
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'bottom'
+    // Pie Chart
+    const ctx = document.getElementById('keputusanChart').getContext('2d');
+    const keputusanChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Layak', 'Tidak Layak'],
+            datasets: [{
+                data: [<?php echo $total_layak; ?>, <?php echo $total_tidak_layak; ?>],
+                backgroundColor: ['#4CAF50', '#9E9E9E'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
             }
         }
-    }
-});
+    });
 </script>
 
 <?php require_once('template/footer.php'); ?>

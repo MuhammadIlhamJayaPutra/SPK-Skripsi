@@ -285,9 +285,6 @@ function is_admin() {
  * 
  * @return bool
  */
-function is_ketua_rt() {
-    return get_role() === 'ketua_rt';
-}
 
 // ============================================================================
 // UI HELPERS

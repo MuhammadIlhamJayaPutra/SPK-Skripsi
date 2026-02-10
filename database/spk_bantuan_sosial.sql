@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Waktu pembuatan: 09 Jan 2026 pada 08.28
+-- Host: 127.0.0.1
+-- Waktu pembuatan: 10 Feb 2026 pada 13.35
 -- Versi server: 10.4.32-MariaDB
--- Versi PHP: 8.2.29
+-- Versi PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -45,18 +45,12 @@ CREATE TABLE `calculation_log` (
 --
 
 INSERT INTO `calculation_log` (`id`, `iteration`, `node_id`, `atribut`, `entropy`, `information_gain`, `split_info`, `gain_ratio`, `selected_as_node`, `created_at`) VALUES
-(1, 1, NULL, 'penghasilan', 0.998846, 0.537598, 1.555040, 0.345713, 0, '2026-01-07 10:25:38'),
-(2, 1, NULL, 'jumlah_tanggungan', 0.998846, 0.214628, 1.580879, 0.135765, 0, '2026-01-07 10:25:38'),
-(3, 1, NULL, 'status_pekerjaan', 0.998846, 0.495914, 1.491258, 0.332548, 0, '2026-01-07 10:25:38'),
-(4, 1, NULL, 'kondisi_rumah', 0.998846, 0.748924, 1.556969, 0.481014, 1, '2026-01-07 10:25:38'),
-(5, 1, NULL, 'kepemilikan_aset', 0.998846, 0.748924, 1.566356, 0.478131, 0, '2026-01-07 10:25:38'),
-(6, 2, NULL, 'penghasilan', 0.961237, 0.749322, 1.526235, 0.490961, 0, '2026-01-07 10:25:38'),
-(7, 2, NULL, 'jumlah_tanggungan', 0.961237, 0.269201, 1.295738, 0.207759, 0, '2026-01-07 10:25:38'),
-(8, 2, NULL, 'status_pekerjaan', 0.961237, 0.383562, 1.460485, 0.262626, 0, '2026-01-07 10:25:38'),
-(9, 2, NULL, 'kepemilikan_aset', 0.961237, 0.749322, 1.526235, 0.490961, 1, '2026-01-07 10:25:38'),
-(10, 3, NULL, 'penghasilan', 0.918296, 0.918296, 1.584963, 0.579380, 1, '2026-01-07 10:25:38'),
-(11, 3, NULL, 'jumlah_tanggungan', 0.918296, 0.000000, 0.000000, 0.000000, 0, '2026-01-07 10:25:38'),
-(12, 3, NULL, 'status_pekerjaan', 0.918296, 0.251629, 0.918296, 0.274018, 0, '2026-01-07 10:25:38');
+(1, 1, NULL, 'penghasilan', 0.985228, 0.359879, 1.530619, 0.235120, 0, '2026-02-10 12:24:17'),
+(2, 1, NULL, 'jumlah_tanggungan', 0.985228, 0.125096, 1.492614, 0.083810, 0, '2026-02-10 12:24:17'),
+(3, 1, NULL, 'status_pekerjaan', 0.985228, 0.706647, 1.530619, 0.461674, 1, '2026-02-10 12:24:17'),
+(4, 2, NULL, 'penghasilan', 0.650022, 0.109170, 0.918296, 0.118884, 0, '2026-02-10 12:24:17'),
+(5, 2, NULL, 'jumlah_tanggungan', 0.650022, 0.190875, 1.459148, 0.130812, 1, '2026-02-10 12:24:17'),
+(6, 3, NULL, 'penghasilan', 0.918296, 0.251629, 0.918296, 0.274018, 1, '2026-02-10 12:24:17');
 
 -- --------------------------------------------------------
 
@@ -70,8 +64,6 @@ CREATE TABLE `data_latih` (
   `penghasilan` enum('Rendah','Sedang','Tinggi') NOT NULL,
   `jumlah_tanggungan` enum('Sedikit','Sedang','Banyak') NOT NULL,
   `status_pekerjaan` enum('Tetap','Tidak Tetap','Tidak Bekerja') NOT NULL,
-  `kondisi_rumah` enum('Layak','Kurang Layak','Tidak Layak') NOT NULL,
-  `kepemilikan_aset` enum('Tidak Ada','Sedikit','Banyak') DEFAULT 'Tidak Ada',
   `keputusan` enum('Layak','Tidak Layak') NOT NULL COMMENT 'Ground truth label',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -80,57 +72,21 @@ CREATE TABLE `data_latih` (
 -- Dumping data untuk tabel `data_latih`
 --
 
-INSERT INTO `data_latih` (`id`, `nama_warga`, `penghasilan`, `jumlah_tanggungan`, `status_pekerjaan`, `kondisi_rumah`, `kepemilikan_aset`, `keputusan`, `created_at`) VALUES
-(1, 'Budi Santoso', 'Rendah', 'Banyak', 'Tidak Bekerja', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(2, 'Siti Aminah', 'Rendah', 'Banyak', 'Tidak Tetap', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(3, 'Ahmad Yani', 'Rendah', 'Banyak', 'Tidak Tetap', 'Kurang Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(4, 'Dewi Lestari', 'Rendah', 'Sedang', 'Tidak Bekerja', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(5, 'Eko Prasetyo', 'Rendah', 'Banyak', 'Tidak Tetap', 'Tidak Layak', 'Sedikit', 'Layak', '2026-01-07 10:24:49'),
-(6, 'Yuni Astuti', 'Rendah', 'Sedang', 'Tidak Tetap', 'Kurang Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(7, 'Tono Sumarno', 'Rendah', 'Sedang', 'Tidak Bekerja', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(8, 'Rina Melati', 'Rendah', 'Sedikit', 'Tidak Tetap', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(9, 'Hadi Wijaya', 'Rendah', 'Banyak', 'Tetap', 'Kurang Layak', 'Sedikit', 'Layak', '2026-01-07 10:24:49'),
-(10, 'Sri Wahyuni', 'Rendah', 'Sedang', 'Tidak Tetap', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(11, 'Agus Salim', 'Rendah', 'Banyak', 'Tidak Bekerja', 'Kurang Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(12, 'Bambang Susilo', 'Rendah', 'Sedang', 'Tetap', 'Tidak Layak', 'Sedikit', 'Layak', '2026-01-07 10:24:49'),
-(13, 'Nur Hidayah', 'Rendah', 'Banyak', 'Tidak Tetap', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(14, 'Joko Widodo', 'Rendah', 'Sedikit', 'Tidak Bekerja', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(15, 'Sari Dewi', 'Rendah', 'Sedang', 'Tidak Tetap', 'Kurang Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(16, 'Dedi Kurniawan', 'Rendah', 'Banyak', 'Tidak Bekerja', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(17, 'Maya Sari', 'Rendah', 'Sedang', 'Tidak Tetap', 'Tidak Layak', 'Sedikit', 'Layak', '2026-01-07 10:24:49'),
-(18, 'Rudi Hartono', 'Rendah', 'Banyak', 'Tidak Tetap', 'Kurang Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(19, 'Zainal Abidin', 'Rendah', 'Sedikit', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(20, 'Hendra Gunawan', 'Tinggi', 'Sedikit', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(21, 'Mega Putri', 'Tinggi', 'Sedang', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(22, 'Budi Santosa', 'Tinggi', 'Banyak', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(23, 'Diana Puspita', 'Tinggi', 'Sedikit', 'Tidak Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(24, 'Eko Yulianto', 'Tinggi', 'Sedang', 'Tetap', 'Kurang Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(25, 'Fauzi Rahman', 'Tinggi', 'Sedikit', 'Tetap', 'Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(26, 'Gita Savitri', 'Tinggi', 'Banyak', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(27, 'Hasan Basri', 'Tinggi', 'Sedikit', 'Tidak Tetap', 'Kurang Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(28, 'Indah Permata', 'Tinggi', 'Sedang', 'Tetap', 'Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(29, 'Jaka Sembung', 'Tinggi', 'Sedikit', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(30, 'Kartika Sari', 'Tinggi', 'Sedang', 'Tidak Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(31, 'Lukman Hakim', 'Tinggi', 'Banyak', 'Tetap', 'Kurang Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(32, 'Mira Susanti', 'Tinggi', 'Sedikit', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(33, 'Nanda Pratama', 'Tinggi', 'Sedang', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(34, 'Oka Wijaya', 'Tinggi', 'Sedikit', 'Tidak Tetap', 'Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(35, 'Putri Ayu', 'Tinggi', 'Banyak', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(36, 'Qori Sandika', 'Tinggi', 'Sedang', 'Tetap', 'Kurang Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(37, 'Ratna Dewi', 'Tinggi', 'Sedikit', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(38, 'Sandi Firmansyah', 'Tinggi', 'Banyak', 'Tidak Tetap', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(39, 'Tari Wulandari', 'Sedang', 'Sedikit', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(40, 'Umar Bakri', 'Sedang', 'Sedikit', 'Tetap', 'Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(41, 'Vina Astuti', 'Sedang', 'Sedang', 'Tetap', 'Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(42, 'Wawan Setiawan', 'Sedang', 'Sedikit', 'Tidak Tetap', 'Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(43, 'Xena Maharani', 'Sedang', 'Sedang', 'Tetap', 'Kurang Layak', 'Banyak', 'Tidak Layak', '2026-01-07 10:24:49'),
-(44, 'Yoga Pratama', 'Sedang', 'Sedikit', 'Tetap', 'Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(45, 'Ani Yudhoyono', 'Sedang', 'Sedang', 'Tetap', 'Layak', 'Sedikit', 'Tidak Layak', '2026-01-07 10:24:49'),
-(46, 'Bima Sakti', 'Sedang', 'Banyak', 'Tidak Bekerja', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(47, 'Citra Kirana', 'Sedang', 'Banyak', 'Tidak Tetap', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(48, 'Doni Saputra', 'Sedang', 'Banyak', 'Tidak Bekerja', 'Kurang Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(49, 'Endi Hermawan', 'Sedang', 'Sedang', 'Tidak Bekerja', 'Tidak Layak', 'Tidak Ada', 'Layak', '2026-01-07 10:24:49'),
-(50, 'Fitri Handayani', 'Sedang', 'Banyak', 'Tidak Tetap', 'Kurang Layak', 'Sedikit', 'Layak', '2026-01-07 10:24:49');
+INSERT INTO `data_latih` (`id`, `nama_warga`, `penghasilan`, `jumlah_tanggungan`, `status_pekerjaan`, `keputusan`, `created_at`) VALUES
+(1, 'Agus Salim', 'Rendah', 'Banyak', 'Tidak Bekerja', 'Layak', '2026-01-22 12:58:41'),
+(2, 'Ratna Sari', 'Rendah', 'Banyak', 'Tidak Tetap', 'Layak', '2026-01-22 12:58:41'),
+(3, 'Joko Santoso', 'Rendah', 'Sedang', 'Tidak Tetap', 'Layak', '2026-01-22 12:58:41'),
+(4, 'Lastri Wati', 'Rendah', 'Banyak', 'Tidak Bekerja', 'Layak', '2026-01-22 12:58:41'),
+(5, 'Wati Suryani', 'Rendah', 'Sedikit', 'Tidak Tetap', 'Layak', '2026-01-22 12:58:41'),
+(6, 'Budi Hartono', 'Tinggi', 'Sedikit', 'Tetap', 'Tidak Layak', '2026-01-22 12:58:41'),
+(7, 'Siska Dewi', 'Tinggi', 'Sedang', 'Tetap', 'Tidak Layak', '2026-01-22 12:58:41'),
+(8, 'Herman Wijaya', 'Sedang', 'Sedikit', 'Tetap', 'Tidak Layak', '2026-01-22 12:58:41'),
+(9, 'Hendra Gunawan', 'Tinggi', 'Banyak', 'Tetap', 'Tidak Layak', '2026-01-22 12:58:41'),
+(10, 'Dedi Kurniawan', 'Sedang', 'Sedikit', 'Tetap', 'Tidak Layak', '2026-01-22 12:58:41'),
+(11, 'Andi Prasetyo', 'Sedang', 'Banyak', 'Tidak Tetap', 'Layak', '2026-01-22 12:58:41'),
+(12, 'Nina Kartika', 'Sedang', 'Sedang', 'Tidak Tetap', 'Layak', '2026-01-22 12:58:41'),
+(13, 'Sri Mulyani', 'Sedang', 'Banyak', 'Tidak Bekerja', 'Layak', '2026-01-22 12:58:41'),
+(14, 'Muhammad Ikbal', 'Rendah', 'Banyak', 'Tidak Tetap', 'Layak', '2026-02-10 11:45:51');
 
 -- --------------------------------------------------------
 
@@ -144,8 +100,6 @@ CREATE TABLE `data_warga` (
   `penghasilan` enum('Rendah','Sedang','Tinggi') NOT NULL,
   `jumlah_tanggungan` enum('Sedikit','Sedang','Banyak') NOT NULL,
   `status_pekerjaan` enum('Tetap','Tidak Tetap','Tidak Bekerja') NOT NULL,
-  `kondisi_rumah` enum('Layak','Kurang Layak','Tidak Layak') NOT NULL,
-  `kepemilikan_aset` enum('Tidak Ada','Sedikit','Banyak') DEFAULT 'Tidak Ada',
   `keputusan` enum('Layak','Tidak Layak') DEFAULT NULL COMMENT 'Auto-classified by C4.5',
   `rule_applied` text DEFAULT NULL COMMENT 'IF-THEN rule used for classification',
   `confidence` decimal(5,2) DEFAULT NULL COMMENT 'Classification confidence percentage',
@@ -157,10 +111,9 @@ CREATE TABLE `data_warga` (
 -- Dumping data untuk tabel `data_warga`
 --
 
-INSERT INTO `data_warga` (`id`, `nama_warga`, `penghasilan`, `jumlah_tanggungan`, `status_pekerjaan`, `kondisi_rumah`, `kepemilikan_aset`, `keputusan`, `rule_applied`, `confidence`, `created_at`, `updated_at`) VALUES
-(1, 'gg', 'Rendah', 'Sedikit', 'Tidak Tetap', 'Kurang Layak', 'Sedikit', 'Layak', 'IF penghasilan = \'Rendah\' AND kondisi_rumah = \'Kurang Layak\' THEN Keputusan = \'Layak\'', 15.69, '2026-01-06 13:38:12', '2026-01-07 09:50:21'),
-(2, 'Andi', 'Tinggi', 'Sedikit', 'Tetap', 'Layak', 'Sedikit', 'Tidak Layak', 'IF penghasilan = \'Tinggi\' THEN Keputusan = \'Tidak Layak\'', 24.00, '2026-01-06 13:55:55', '2026-01-07 09:50:21'),
-(3, 'Mas Fuad', 'Sedang', 'Sedang', 'Tidak Tetap', 'Kurang Layak', 'Sedikit', 'Layak', 'IF penghasilan = \'Sedang\' AND status_pekerjaan = \'Tidak Tetap\' AND kondisi_rumah = \'Kurang Layak\' THEN Keputusan = \'Layak\'', 1.59, '2026-01-07 09:51:56', '2026-01-07 09:51:56');
+INSERT INTO `data_warga` (`id`, `nama_warga`, `penghasilan`, `jumlah_tanggungan`, `status_pekerjaan`, `keputusan`, `rule_applied`, `confidence`, `created_at`, `updated_at`) VALUES
+(1, 'IRWAN UMAR, S.E', 'Sedang', 'Sedikit', 'Tetap', 'Tidak Layak', 'IF status_pekerjaan = \'Tetap\' THEN Keputusan = \'Tidak Layak\'', 35.71, '2026-02-04 12:31:22', '2026-02-10 12:24:17'),
+(2, 'Muhammad Ikbal', 'Rendah', 'Sedikit', 'Tetap', 'Tidak Layak', 'IF status_pekerjaan = \'Tetap\' THEN Keputusan = \'Tidak Layak\'', 38.46, '2026-02-04 12:32:34', '2026-02-04 12:32:34');
 
 -- --------------------------------------------------------
 
@@ -186,16 +139,15 @@ CREATE TABLE `decision_tree_model` (
 --
 
 INSERT INTO `decision_tree_model` (`id`, `node_id`, `parent_node_id`, `atribut`, `nilai_atribut`, `is_leaf`, `keputusan`, `confidence`, `samples`, `created_at`) VALUES
-(1, 'root', NULL, 'kondisi_rumah', NULL, 0, NULL, NULL, 50, '2026-01-07 10:25:38'),
-(2, 'root_TidakLayak', 'root', NULL, 'Tidak Layak', 1, 'Layak', 32.00, 16, '2026-01-07 10:25:38'),
-(3, 'root_KurangLayak', 'root', 'kepemilikan_aset', 'Kurang Layak', 0, NULL, NULL, 13, '2026-01-07 10:25:38'),
-(4, 'root_KurangLayak_TidakAda', 'root_KurangLayak', NULL, 'Tidak Ada', 1, 'Layak', 12.00, 6, '2026-01-07 10:25:38'),
-(5, 'root_KurangLayak_Sedikit', 'root_KurangLayak', 'penghasilan', 'Sedikit', 0, NULL, NULL, 3, '2026-01-07 10:25:38'),
-(6, 'root_KurangLayak_Sedikit_Rendah', 'root_KurangLayak_Sedikit', NULL, 'Rendah', 1, 'Layak', 2.00, 1, '2026-01-07 10:25:38'),
-(7, 'root_KurangLayak_Sedikit_Tinggi', 'root_KurangLayak_Sedikit', NULL, 'Tinggi', 1, 'Tidak Layak', 2.00, 1, '2026-01-07 10:25:38'),
-(8, 'root_KurangLayak_Sedikit_Sedang', 'root_KurangLayak_Sedikit', NULL, 'Sedang', 1, 'Layak', 2.00, 1, '2026-01-07 10:25:38'),
-(9, 'root_KurangLayak_Banyak', 'root_KurangLayak', NULL, 'Banyak', 1, 'Tidak Layak', 8.00, 4, '2026-01-07 10:25:38'),
-(10, 'root_Layak', 'root', NULL, 'Layak', 1, 'Tidak Layak', 42.00, 21, '2026-01-07 10:25:38');
+(1, 'root', NULL, 'status_pekerjaan', NULL, 0, NULL, NULL, 14, '2026-02-10 12:24:17'),
+(2, 'root_TidakBekerja', 'root', NULL, 'Tidak Bekerja', 1, 'Layak', 21.43, 3, '2026-02-10 12:24:17'),
+(3, 'root_TidakTetap', 'root', 'jumlah_tanggungan', 'Tidak Tetap', 0, NULL, NULL, 6, '2026-02-10 12:24:17'),
+(4, 'root_TidakTetap_Banyak', 'root_TidakTetap', 'penghasilan', 'Banyak', 0, NULL, NULL, 3, '2026-02-10 12:24:17'),
+(5, 'root_TidakTetap_Banyak_Rendah', 'root_TidakTetap_Banyak', NULL, 'Rendah', 1, 'Layak', 14.29, 2, '2026-02-10 12:24:17'),
+(6, 'root_TidakTetap_Banyak_Sedang', 'root_TidakTetap_Banyak', NULL, 'Sedang', 1, 'Layak', 7.14, 1, '2026-02-10 12:24:17'),
+(7, 'root_TidakTetap_Sedang', 'root_TidakTetap', NULL, 'Sedang', 1, 'Layak', 14.29, 2, '2026-02-10 12:24:17'),
+(8, 'root_TidakTetap_Sedikit', 'root_TidakTetap', NULL, 'Sedikit', 1, 'Layak', 7.14, 1, '2026-02-10 12:24:17'),
+(9, 'root_Tetap', 'root', NULL, 'Tetap', 1, 'Tidak Layak', 35.71, 5, '2026-02-10 12:24:17');
 
 -- --------------------------------------------------------
 
@@ -218,13 +170,12 @@ CREATE TABLE `rules` (
 --
 
 INSERT INTO `rules` (`id`, `rule_text`, `conditions`, `conclusion`, `support`, `confidence`, `created_at`) VALUES
-(1, 'IF kondisi_rumah = \'Tidak Layak\' THEN Keputusan = \'Layak\'', '[\"kondisi_rumah = \'Tidak Layak\'\"]', 'Layak', 16, 32.00, '2026-01-07 10:25:09'),
-(2, 'IF kondisi_rumah = \'Kurang Layak\' AND kepemilikan_aset = \'Tidak Ada\' THEN Keputusan = \'Layak\'', '[\"kondisi_rumah = \'Kurang Layak\'\",\"kepemilikan_aset = \'Tidak Ada\'\"]', 'Layak', 6, 12.00, '2026-01-07 10:25:09'),
-(3, 'IF kondisi_rumah = \'Kurang Layak\' AND kepemilikan_aset = \'Sedikit\' AND penghasilan = \'Rendah\' THEN Keputusan = \'Layak\'', '[\"kondisi_rumah = \'Kurang Layak\'\",\"kepemilikan_aset = \'Sedikit\'\",\"penghasilan = \'Rendah\'\"]', 'Layak', 1, 2.00, '2026-01-07 10:25:09'),
-(4, 'IF kondisi_rumah = \'Kurang Layak\' AND kepemilikan_aset = \'Sedikit\' AND penghasilan = \'Tinggi\' THEN Keputusan = \'Tidak Layak\'', '[\"kondisi_rumah = \'Kurang Layak\'\",\"kepemilikan_aset = \'Sedikit\'\",\"penghasilan = \'Tinggi\'\"]', 'Tidak Layak', 1, 2.00, '2026-01-07 10:25:09'),
-(5, 'IF kondisi_rumah = \'Kurang Layak\' AND kepemilikan_aset = \'Sedikit\' AND penghasilan = \'Sedang\' THEN Keputusan = \'Layak\'', '[\"kondisi_rumah = \'Kurang Layak\'\",\"kepemilikan_aset = \'Sedikit\'\",\"penghasilan = \'Sedang\'\"]', 'Layak', 1, 2.00, '2026-01-07 10:25:09'),
-(6, 'IF kondisi_rumah = \'Kurang Layak\' AND kepemilikan_aset = \'Banyak\' THEN Keputusan = \'Tidak Layak\'', '[\"kondisi_rumah = \'Kurang Layak\'\",\"kepemilikan_aset = \'Banyak\'\"]', 'Tidak Layak', 4, 8.00, '2026-01-07 10:25:09'),
-(7, 'IF kondisi_rumah = \'Layak\' THEN Keputusan = \'Tidak Layak\'', '[\"kondisi_rumah = \'Layak\'\"]', 'Tidak Layak', 21, 42.00, '2026-01-07 10:25:09');
+(1, 'IF status_pekerjaan = \'Tidak Bekerja\' THEN Keputusan = \'Layak\'', '[\"status_pekerjaan = \'Tidak Bekerja\'\"]', 'Layak', 3, 21.43, '2026-02-10 11:46:22'),
+(2, 'IF status_pekerjaan = \'Tidak Tetap\' AND jumlah_tanggungan = \'Banyak\' AND penghasilan = \'Rendah\' THEN Keputusan = \'Layak\'', '[\"status_pekerjaan = \'Tidak Tetap\'\",\"jumlah_tanggungan = \'Banyak\'\",\"penghasilan = \'Rendah\'\"]', 'Layak', 2, 14.29, '2026-02-10 11:46:22'),
+(3, 'IF status_pekerjaan = \'Tidak Tetap\' AND jumlah_tanggungan = \'Banyak\' AND penghasilan = \'Sedang\' THEN Keputusan = \'Layak\'', '[\"status_pekerjaan = \'Tidak Tetap\'\",\"jumlah_tanggungan = \'Banyak\'\",\"penghasilan = \'Sedang\'\"]', 'Layak', 1, 7.14, '2026-02-10 11:46:22'),
+(4, 'IF status_pekerjaan = \'Tidak Tetap\' AND jumlah_tanggungan = \'Sedang\' THEN Keputusan = \'Layak\'', '[\"status_pekerjaan = \'Tidak Tetap\'\",\"jumlah_tanggungan = \'Sedang\'\"]', 'Layak', 2, 14.29, '2026-02-10 11:46:22'),
+(5, 'IF status_pekerjaan = \'Tidak Tetap\' AND jumlah_tanggungan = \'Sedikit\' THEN Keputusan = \'Layak\'', '[\"status_pekerjaan = \'Tidak Tetap\'\",\"jumlah_tanggungan = \'Sedikit\'\"]', 'Layak', 1, 7.14, '2026-02-10 11:46:22'),
+(6, 'IF status_pekerjaan = \'Tetap\' THEN Keputusan = \'Tidak Layak\'', '[\"status_pekerjaan = \'Tetap\'\"]', 'Tidak Layak', 5, 35.71, '2026-02-10 11:46:22');
 
 -- --------------------------------------------------------
 
@@ -237,7 +188,7 @@ CREATE TABLE `user` (
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL COMMENT 'SHA1 (40 chars) or bcrypt (60 chars)',
   `nama_lengkap` varchar(100) DEFAULT NULL,
-  `role` enum('admin','ketua_rt') DEFAULT 'ketua_rt',
+  `role` enum('admin') DEFAULT 'admin',
   `password_updated_at` timestamp NULL DEFAULT NULL COMMENT 'Track when password upgraded to bcrypt',
   `last_login` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
@@ -248,7 +199,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`user_id`, `username`, `password`, `nama_lengkap`, `role`, `password_updated_at`, `last_login`, `created_at`) VALUES
-(1, 'admin', '$2y$10$4PF6wOc557fnAozKm2omf.PVYe7Ls8mXHqmTmvB6qPO4177XC7Q5u', 'Administrator', 'admin', '2026-01-06 12:20:20', '2026-01-07 09:51:09', '2026-01-06 12:09:05');
+(1, 'admin', '$2y$10$PQrwNmBzE30VbK2CCa8q7uh3lDtKESlyH9W1LoUyWF4JoGxYV/IDG', 'Administrator', 'admin', '2026-01-22 13:13:04', '2026-02-04 11:18:10', '2026-01-22 12:58:21');
 
 --
 -- Indexes for dumped tables
@@ -311,13 +262,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT untuk tabel `calculation_log`
 --
 ALTER TABLE `calculation_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT untuk tabel `data_latih`
 --
 ALTER TABLE `data_latih`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT untuk tabel `data_warga`
@@ -329,13 +280,13 @@ ALTER TABLE `data_warga`
 -- AUTO_INCREMENT untuk tabel `decision_tree_model`
 --
 ALTER TABLE `decision_tree_model`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT untuk tabel `rules`
 --
 ALTER TABLE `rules`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT untuk tabel `user`

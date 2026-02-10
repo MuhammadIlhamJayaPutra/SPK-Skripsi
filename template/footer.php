@@ -44,6 +44,9 @@
 
   <!-- Page level custom scripts -->
   <script src="assets/js/demo/datatables-demo.js"></script>
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/37374e981d.js" crossorigin="anonymous"></script>
   
   <script>
   $(function () {

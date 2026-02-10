@@ -4,7 +4,7 @@
  * Sistem Bantuan Sosial Warga
  */
 require_once('includes/init.php');
-cek_login(['admin', 'ketua_rt']);
+cek_login(['admin']);
 
 $page = "Dashboard";
 $user_role = get_role();
@@ -316,7 +316,6 @@ require_once('template/header.php');
                                 <th>Penghasilan</th>
                                 <th>Tanggungan</th>
                                 <th>Pekerjaan</th>
-                                <th>Rumah</th>
                                 <th>Keputusan</th>
                                 <th>Confidence</th>
                                 <th>Tanggal</th>
@@ -333,7 +332,6 @@ require_once('template/header.php');
                                     </td>
                                     <td><?php echo $w['jumlah_tanggungan']; ?></td>
                                     <td><?php echo $w['status_pekerjaan']; ?></td>
-                                    <td><?php echo $w['kondisi_rumah']; ?></td>
                                     <td>
                                         <span class="badge badge-<?php echo $w['keputusan']=='Layak'?'success':'secondary'; ?> badge-pill">
                                             <?php echo $w['keputusan']; ?>

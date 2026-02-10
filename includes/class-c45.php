@@ -58,9 +58,7 @@ class DecisionTreeC45 {
         $this->attributes = [
             'penghasilan',
             'jumlah_tanggungan',
-            'status_pekerjaan',
-            'kondisi_rumah',
-            'kepemilikan_aset'  // NEW: Added asset ownership criteria
+            'status_pekerjaan'
         ];
         $this->training_data = [];
         $this->tree = null;

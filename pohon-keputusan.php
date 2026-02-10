@@ -6,7 +6,7 @@
 require_once('includes/init.php');
 require_once('includes/class-c45.php');
 
-cek_login(['admin', 'ketua_rt']);
+cek_login(['admin']);
 
 $page = "Pohon Keputusan";
 

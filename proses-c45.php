@@ -6,7 +6,7 @@
 require_once('includes/init.php');
 require_once('includes/class-c45.php');
 
-cek_login(['admin', 'ketua_rt']);
+cek_login(['admin']);
 
 $page = "Proses C4.5";
 
@@ -16,7 +16,7 @@ $c45->loadTrainingData();
 
 // Get training data
 $training_data = $c45->getTrainingData();
-$attributes = ['penghasilan', 'jumlah_tanggungan', 'status_pekerjaan', 'kondisi_rumah'];
+$attributes = ['penghasilan', 'jumlah_tanggungan', 'status_pekerjaan'];
 
 // Hitung untuk tampilan
 $entropy_total = $c45->calculateEntropy($training_data);

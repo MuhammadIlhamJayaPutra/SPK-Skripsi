@@ -27,9 +27,9 @@ if (isset($_POST['tambah'])) :
 			$i++;
 		}
 		if ($simpan) {
-			$sts[] = 'Data berhasil disimpan';
+			$sts[] = 'Data Berhasil Disimpan';
 		} else {
-			$sts[] = 'Data gagal disimpan';
+			$sts[] = 'Data Gagal Disimpan';
 		}
 	endif;
 endif;
@@ -57,9 +57,9 @@ if (isset($_POST['edit'])) :
 			$i++;
 		}
 		if ($simpan) {
-			$sts[] = 'Data berhasil diupdate';
+			$sts[] = 'Data Berhasil Diupdate';
 		} else {
-			$sts[] = 'Data gagal diupdate';
+			$sts[] = 'Data Gagal Diupdate';
 		}
 	endif;
 endif;
